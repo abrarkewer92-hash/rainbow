@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Titan+One&family=Unbounded:wght@200..900&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -75,8 +76,8 @@
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-sans: "Unbounded", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -120,12 +121,101 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
   }
 }
 
 /* Added custom animations and gradient effects for professional appearance */
 @layer utilities {
+  /* Hero coin layout (precise, shared mobile/desktop) */
+  .hero-coins-layer {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    pointer-events: none;
+    height: 420px;
+  }
+
+  @media (min-width: 640px) {
+    .hero-coins-layer {
+      height: 440px;
+    }
+  }
+
+  .hero-coin-main {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 40px;
+    width: 260px;
+    height: 260px;
+  }
+
+  @media (min-width: 640px) {
+    .hero-coin-main {
+      top: 48px;
+      width: 280px;
+      height: 280px;
+    }
+  }
+
+  .hero-coin-main-front {
+    position: absolute;
+    bottom: 10px;
+    right: 16px;
+    width: 90px;
+    height: 90px;
+  }
+
+  @media (min-width: 640px) {
+    .hero-coin-main-front {
+      bottom: 14px;
+      right: 18px;
+      width: 96px;
+      height: 96px;
+    }
+  }
+
+  .hero-coin-left-top {
+    position: absolute;
+    top: 110px;
+    left: -42px;
+    width: 80px;
+    height: 80px;
+  }
+
+  .hero-coin-right-top {
+    position: absolute;
+    top: 110px;
+    right: -36px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .hero-coin-left-bottom {
+    position: absolute;
+    top: 255px;
+    left: -46px;
+    width: 92px;
+    height: 92px;
+  }
+
+  .hero-coin-right-bottom {
+    position: absolute;
+    top: 255px;
+    right: -42px;
+    width: 106px;
+    height: 106px;
+  }
+
+  .hero-coin-mid-right {
+    position: absolute;
+    top: 230px;
+    right: 20%;
+    width: 64px;
+    height: 64px;
+  }
+
   /* Enhanced animated gradient background with smoother transitions */
   @keyframes gradient-shift {
     0% {
@@ -148,6 +238,20 @@
   .animate-gradient {
     background-size: 400% 400%;
     animation: gradient-shift 20s ease infinite;
+  }
+
+  /* Font utilities: Titan One for headings, Unbounded for body */
+  .titan-one-regular {
+    font-family: "Titan One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .unbounded-body {
+    font-family: "Unbounded", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
   }
 
   /* Improved floating rainbow animations with more dynamic movement */
@@ -391,5 +495,132 @@
     background: linear-gradient(180deg, rgba(42, 255, 104, 0.12), rgba(0, 0, 0, 0.85));
     border: 1px dashed rgba(255, 255, 255, 0.1);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Mobile app shell for hero screen */
+  .rainbow-app-shell {
+    background: radial-gradient(circle at 50% -10%, #1f2937 0, #020617 45%, #000 100%);
+  }
+
+  /* Gold coin styles inspired by reference UI */
+  .gold-coin-main {
+    background:
+      radial-gradient(circle at 30% 20%, #fef9c3 0%, #fde68a 25%, #fbbf24 40%, #f59e0b 55%, #b45309 80%, #78350f 100%);
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.9),
+      0 0 40px rgba(250, 204, 21, 0.75);
+  }
+
+  .gold-coin-ring {
+    background:
+      radial-gradient(circle at 30% 20%, #fef3c7 0%, #facc15 35%, #d97706 70%, #451a03 100%);
+  }
+
+  .gold-coin-wave {
+    background:
+      linear-gradient(135deg, #fde68a 0%, #fbbf24 40%, #f59e0b 70%, #b45309 100%);
+  }
+
+  .gold-coin-small {
+    background:
+      radial-gradient(circle at 30% 20%, #fef9c3 0%, #fde68a 25%, #facc15 50%, #b45309 90%);
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.7),
+      0 0 26px rgba(250, 204, 21, 0.6);
+  }
+
+  .bottom-nav-shell {
+    background: rgba(28, 28, 30, 0.96);
+    box-shadow:
+      0 -8px 24px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(55, 65, 81, 0.7);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .bottom-nav-icon {
+    color: rgba(156, 163, 175, 1);
+  }
+
+  .bottom-nav-icon-active {
+    color: #0f172a;
+  }
+
+  .bottom-nav-pill-active {
+    background: radial-gradient(circle at 50% 0, #fbbf24 0%, #f97316 40%, #ea580c 100%);
+    box-shadow:
+      0 0 22px rgba(249, 115, 22, 0.85),
+      0 10px 24px rgba(0, 0, 0, 0.9);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  @keyframes float-rotate {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg) scale(1);
+    }
+    25% {
+      transform: translateY(-8px) rotate(3deg) scale(1.03);
+    }
+    50% {
+      transform: translateY(-12px) rotate(0deg) scale(1.05);
+    }
+    75% {
+      transform: translateY(-8px) rotate(-3deg) scale(1.03);
+    }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  @keyframes coin-rotate {
+    from {
+      transform: rotateY(0deg);
+    }
+    to {
+      transform: rotateY(360deg);
+    }
+  }
+
+  .animate-float-rotate {
+    animation: float-rotate 4s ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-coin-rotate {
+    animation: coin-rotate 8s linear infinite;
   }
 }

